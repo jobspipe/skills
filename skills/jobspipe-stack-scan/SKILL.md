@@ -1,21 +1,23 @@
 ---
 name: jobspipe-stack-scan
-description: Detect the technologies a company runs (frameworks, CDNs, analytics, payments) by scanning its domain with the JobsPipe API. Use for technographics, sales intelligence, competitor research, or qualifying whether a company uses a specific tool.
+description: Detect the technologies a company's website runs (frameworks, CDNs, analytics, payments) by scanning its domain with the JobsPipe API. Use for technographics, sales intelligence, competitor research, or qualifying whether a company uses a specific tool.
 ---
 
 # JobsPipe tech-stack scan
 
-Scan any domain on demand and get back the technologies detected on it, with
-confidence scores and the signals behind each detection.
+Scan a domain on demand and get back the technologies its homepage serves, with
+a confidence score and the signals behind each detection. It reads the website,
+not job postings.
 
-Base URL: `https://api.jobspipe.dev`. Requires a Bearer API key (prefix
-`jp_live_`) — free at https://jobspipe.dev/signup.
+Base URL: `https://api.jobspipe.dev`. Send a `jp_live_` API key as a Bearer
+token. Get one free at https://jobspipe.dev/signup (1,000 credits once). In an
+MCP client the same scan is the `detect_company_tech_stack` tool.
 
 ## Scan
 
-`POST /v1/stack/scan` with `{ "domain": "<domain>" }`. Optional `mode`:
-`auto` (default: fast HTTP fetch, headless render if the page is thin),
-`html`, or `render`.
+`POST /v1/stack/scan` with `{ "domain": "<domain>" }`. URLs and a leading
+`www.` are normalized off. Optional `mode`: `auto` (default, a fast HTTP fetch,
+then a headless render if the page is thin), `html`, or `render`.
 
 ```bash
 curl -s https://api.jobspipe.dev/v1/stack/scan \
@@ -36,19 +38,18 @@ jobspipe stack vercel.com --mode render
 ```json
 {
   "domain": "stripe.com",
-  "scanned_at": "2026-06-25T12:00:00.000Z",
+  "scanned_at": "2026-11-25T12:00:00.000Z",
   "http_status": 200,
-  "render_path": "curl_cffi",
   "detected": [
     {
       "slug": "react",
       "name": "React",
       "categories": ["JavaScript frameworks"],
-      "confidence": 95,
+      "confidence": 100,
       "version": null,
       "signals": [{ "kind": "script", "match": "react.production.min.js" }],
       "website": "https://react.dev",
-      "pricing": ["open source"],
+      "pricing": [],
       "saas": false,
       "oss": true
     }
@@ -56,14 +57,37 @@ jobspipe stack vercel.com --mode render
 }
 ```
 
-Scans are cached for about 14 days; a repeat within the window is served from
-cache and still costs one request.
+`scanned_at` is when this stack was recorded. A new record is stored only when
+the stack changes, so it reads as "unchanged since". A reachable domain with no
+recognizable technologies returns an empty `detected` array. A domain the
+scanner could not reach returns `http_status: 0`.
+
+## Cost
+
+A scan that detects at least one technology costs 5 credits when it scans the
+site live and 3 credits when it is served from cache (a repeat scan of a
+recently scanned domain in `auto` mode, cached for about 14 days). A scan that
+detects nothing, or fails, costs nothing. Plans bought before 2026-10-22 pay 1
+credit per scan.
 
 ## Errors
 
-`400` invalid domain, `401` bad key, `402` quota exceeded, `429` rate limit,
-`502` scanner failed (retry with `"mode": "render"`), `504` timeout (retry).
+- `400` missing or invalid domain.
+- `401` missing or invalid key.
+- `402` out of credits. The body carries `upgrade_url` and `checkout_url`, a checkout link the user can open with no sign-in.
+- `429` per-second rate limit. Back off and retry.
+- `502` the scanner failed. Retry, or try `"mode": "render"`.
+- `504` the scan timed out. Retry.
 
-Combine with job search for hiring-based buying signals: a company posting
-roles that mention a technology plus a stack scan confirming it is a strong
-intent signal. Full reference: https://docs.jobspipe.dev
+## Try without a key
+
+`POST /v1/sandbox/stack/scan` needs no key. It does not scan: it echoes your
+`domain` and returns fixed sample technologies in the real response shape.
+
+## What job postings add
+
+A scan shows what a site serves. For what a company hires for, use
+`GET /v1/companies/{key}/technologies` (or `get_company_tech_stack` over MCP),
+which grades each technology by evidence from its own job postings. A posting
+that names a tool plus a scan that confirms it is a strong buying signal. Full
+reference: https://docs.jobspipe.dev/api-reference/stack-scan
