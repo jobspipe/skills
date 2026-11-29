@@ -36,7 +36,7 @@ npx skills add jobspipe/skills --skill jobspipe-job-search
 | [jobspipe-job-search](skills/jobspipe-job-search/SKILL.md) | Search live, normalized job postings from 30+ ATS feeds and job boards |
 | [jobspipe-stack-scan](skills/jobspipe-stack-scan/SKILL.md) | Detect the technologies a company runs by scanning its domain |
 | [jobspipe-mcp](skills/jobspipe-mcp/SKILL.md) | Connect the JobsPipe MCP server to Claude Code, Cursor, or any MCP client |
-| [jobspipe-webhooks](skills/jobspipe-webhooks/SKILL.md) | Receive and verify JobsPipe job-event webhooks with HMAC signature checks |
+| [jobspipe-webhooks](skills/jobspipe-webhooks/SKILL.md) | Receive and verify JobsPipe webhooks (Signal matches, closed jobs) with HMAC signature checks |
 | [jobspipe-agent-discovery](skills/jobspipe-agent-discovery/SKILL.md) | Integrate from machine-readable surfaces: llms.txt, OpenAPI, sandbox, ARD |
 
 ## Links
