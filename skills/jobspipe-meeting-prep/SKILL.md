@@ -1,6 +1,6 @@
 ---
 name: jobspipe-meeting-prep
-description: A one-screen brief on who you are meeting and why they are in market. Use when the user has a meeting coming up and wants a brief on the company and the people.
+description: "A one-screen brief on who you are meeting and why they are in market. Use when the user has a meeting coming up and wants a brief on the company and the people."
 ---
 
 # Meeting Prep
@@ -8,8 +8,8 @@ description: A one-screen brief on who you are meeting and why they are in marke
 A one-screen brief on who you are meeting and why they are in market. Category: Sales & GTM. Invoke as `/jobspipe:meeting-prep`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-meeting-prep/SKILL.md`.
 

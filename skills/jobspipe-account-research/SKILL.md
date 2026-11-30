@@ -1,6 +1,6 @@
 ---
 name: jobspipe-account-research
-description: Hiring trajectory, org chart, tech stack or a battlecard, before you call. Use when the user is about to call, email or meet a company and wants to know it.
+description: "Hiring trajectory, org chart, tech stack or a battlecard, before you call. Use when the user is about to call, email or meet a company and wants to know it."
 ---
 
 # Account Research
@@ -8,8 +8,8 @@ description: Hiring trajectory, org chart, tech stack or a battlecard, before yo
 Hiring trajectory, org chart, tech stack or a battlecard, before you call. Category: Sales & GTM. Invoke as `/jobspipe:account-research`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-account-research/SKILL.md`.
 
@@ -23,7 +23,7 @@ To install this as a Claude Code skill, save this file as `~/.claude/skills/jobs
 
 ## Steps
 1. Call `resolve_company` with the company's domain and keep its `key` and `domain`. Check the returned `name` and `linkedin_url` are the company the user means: a domain on a hosting platform (for example notion.so) can return a tenant of that platform. If the record is wrong or answers `company_not_found`, try the company's other domain or its exact name. Accept a record whose `name` and `linkedin_url` match even if its stored `domain` differs from the one the user gave. If none matches, stop, tell the user JobsPipe does not cover that company yet, and name the candidates you checked.
-2. Call `get_company_profile` with the key and `sections: ["header", "facts", "trends"]`. The team mix of recent hiring is `trends.function_mix`; officers are in `facts`.
+2. Call `get_company_profile` with the key and `sections: ["header", "facts", "trends"]`. The team mix of recent hiring is `trends.function_mix`, and officers are in `facts`.
 3. Call `get_company_tech_stack` with the company's `key` as `company` and `tier_min: "confirmed"`.
 4. Call `search_jobs` with `company_key_or: [key]`, `posted_at_max_age_days: 90`, `include_total_results: true` and `limit: 25`, and read where the company is investing. Never filter a company by `company_name_or`: unrelated companies share names. Drop any row whose `company_domain` is neither the resolved record's `domain` nor a subdomain of it (careers.datadoghq.com counts as datadoghq.com).
 5. For likely buyers, read the officers in the profile's `facts` (it can be empty) and the leadership roles it is hiring for in `trends.leadership.roles`. Name roles, and name a person only if JobsPipe returned that person.

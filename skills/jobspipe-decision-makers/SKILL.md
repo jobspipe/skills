@@ -1,6 +1,6 @@
 ---
 name: jobspipe-decision-makers
-description: Find and verify the people who own a role or a budget at a target account. Use when the user needs the people who own a role or a budget at a target account.
+description: "Find and verify the people who own a role or a budget at a target account. Use when the user needs the people who own a role or a budget at a target account."
 ---
 
 # Decision-Maker Finder
@@ -8,8 +8,8 @@ description: Find and verify the people who own a role or a budget at a target a
 Find and verify the people who own a role or a budget at a target account. Category: Recruiting. Invoke as `/jobspipe:decision-makers`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-decision-makers/SKILL.md`.
 
@@ -23,8 +23,8 @@ To install this as a Claude Code skill, save this file as `~/.claude/skills/jobs
 
 ## Steps
 1. Call `resolve_company` with the company's domain and keep its `key` and `domain`. Check the returned `name` and `linkedin_url` are the company the user means: a domain on a hosting platform (for example notion.so) can return a tenant of that platform. If the record is wrong or answers `company_not_found`, try the company's other domain or its exact name. Accept a record whose `name` and `linkedin_url` match even if its stored `domain` differs from the one the user gave. If none matches, stop, tell the user JobsPipe does not cover that company yet, and name the candidates you checked.
-2. Call `people_search` with `titles` for leadership in the function (for data: Head of Data, VP Data, Director of Data, Data Engineering Manager) and `company` set to the domain whose `resolve_company` lookup returned the right company (for Notion, notion.com, not notion.so); if the right company was only found by its name, use the domain the user gave. Without `more` it is free and lists the hiring contacts the company's postings name. To find title holders, tell the user it costs 10 credits for each person new to this account, and only after a yes call it again with `more: true`.
-3. Call `search_jobs` with `company_key_or: [key]`, `posted_at_max_age_days: 90`, `include_total_results: true` and `limit: 25` and `job_title_or` for the function, then `fetch` the most senior ones. If a posting names who the role reports to, quote it; most do not, and you must never infer a reporting line. Never filter a company by `company_name_or`: unrelated companies share names. Drop any row whose `company_domain` is neither the resolved record's `domain` nor a subdomain of it (careers.datadoghq.com counts as datadoghq.com).
+2. Call `people_search` with `titles` for leadership in the function (for data: Head of Data, VP Data, Director of Data, Data Engineering Manager) and `company` set to the domain whose `resolve_company` lookup returned the right company (for Notion, notion.com, not notion.so). If the right company was only found by its name, use the domain the user gave. Without `more` it is free and lists the hiring contacts the company's postings name. To find title holders, tell the user it costs 10 credits for each person new to this account, and only after a yes call it again with `more: true`.
+3. Call `search_jobs` with `company_key_or: [key]`, `posted_at_max_age_days: 90`, `include_total_results: true` and `limit: 25` and `job_title_or` for the function, then `fetch` the most senior ones. If a posting names who the role reports to, quote it. Most do not, and you must never infer a reporting line. Never filter a company by `company_name_or`: unrelated companies share names. Drop any row whose `company_domain` is neither the resolved record's `domain` nor a subdomain of it (careers.datadoghq.com counts as datadoghq.com).
 4. Only if the user asks, call `enrich_email` (or `enrich_phone`) with a person's `person_id` and `company`. Say the credit cost first: 50 credits for a work email, 20 for a personal email and 199 for a phone, charged only when one is found.
 
 ## Output

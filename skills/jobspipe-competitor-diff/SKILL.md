@@ -1,6 +1,6 @@
 ---
 name: jobspipe-competitor-diff
-description: What a competitor is hiring for that you are not, read straight from their postings. Use when the user wants to know what a competitor is building or hiring for.
+description: "What a competitor is hiring for that you are not, read straight from their postings. Use when the user wants to know what a competitor is building or hiring for."
 ---
 
 # Competitor Hiring Diff
@@ -8,8 +8,8 @@ description: What a competitor is hiring for that you are not, read straight fro
 What a competitor is hiring for that you are not, read straight from their postings. Category: Signals. Invoke as `/jobspipe:competitor-diff`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-competitor-diff/SKILL.md`.
 
