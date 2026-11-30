@@ -1,6 +1,6 @@
 ---
 name: jobspipe-tech-stack
-description: Companies that posted for a stack in the last 30 days, ranked with the evidence post. Use when the user wants companies that use or are adopting a technology.
+description: "Companies that posted for a stack in the last 30 days, ranked with the evidence post. Use when the user wants companies that use or are adopting a technology."
 ---
 
 # Tech-Stack Prospecting
@@ -8,8 +8,8 @@ description: Companies that posted for a stack in the last 30 days, ranked with 
 Companies that posted for a stack in the last 30 days, ranked with the evidence post. Category: Sales & GTM. Invoke as `/jobspipe:tech-stack`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-tech-stack/SKILL.md`.
 
@@ -23,7 +23,7 @@ To install this as a Claude Code skill, save this file as `~/.claude/skills/jobs
 
 ## Steps
 1. Call `resolve_technologies` with the names. Use the slugs that match exactly, check any prefix match before using it, and note the result's `as_of` date.
-2. Call `search_companies_by_technology` with `company_technology_slug_and` (all of them) or `company_technology_slug_or` (any), `tier_min: "confirmed"`, `include_sample_jobs: true` and `order_by: [{ "field": "num_jobs_found", "desc": true }]`. `num_jobs_found` counts postings that name the technology; `num_jobs_last_30_days` counts all of a company's postings. Large consultancies, and the technologies' own vendors and partners, lead this list because they hire for every stack: leave the vendors out and say so.
+2. Call `search_companies_by_technology` with `company_technology_slug_and` (all of them) or `company_technology_slug_or` (any), `tier_min: "confirmed"`, `include_sample_jobs: true` and `order_by: [{ "field": "num_jobs_found", "desc": true }]`. `num_jobs_found` counts postings that name the technology, and `num_jobs_last_30_days` counts the company's postings from the last 30 days that name any technology, not only these. Large consultancies, and the technologies' own vendors and partners, lead this list because they hire for every stack: leave the vendors out and say so.
 3. Call `search_jobs` with `skills_or` for the first technology and `description_or` for the others (not `description_phrase_or`, which misses short names like dbt), `posted_at_max_age_days: 30` and `employer_type_not: ["agency", "broker"]`: hiring for a tool is the strongest adoption signal.
 4. Rank with `search_hiring_companies` using the step 3 filters, `known_company_only: true` and `order_by: "jobs"`. For each ranked company, call `search_jobs` with `company_key_or: [key]`, the step 3 filters and `limit: 3`, and take its strongest posting: an engineering or data role that names the technologies, not a sales or support role.
 

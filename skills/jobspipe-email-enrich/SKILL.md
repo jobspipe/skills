@@ -1,6 +1,6 @@
 ---
 name: jobspipe-email-enrich
-description: A list of people to their work emails and phones, each marked verified or not. Use when the user has people and needs their work emails or phones.
+description: "A list of people to their work emails and phones, each marked verified or not. Use when the user has people and needs their work emails or phones."
 ---
 
 # Email Enrichment
@@ -8,8 +8,8 @@ description: A list of people to their work emails and phones, each marked verif
 A list of people to their work emails and phones, each marked verified or not. Category: Sales & GTM. Invoke as `/jobspipe:email-enrich`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-email-enrich/SKILL.md`.
 
@@ -23,7 +23,7 @@ To install this as a Claude Code skill, save this file as `~/.claude/skills/jobs
 
 ## Steps
 1. Call `get_account_info` and tell the user the most the run can cost: 50 credits for a work email, 20 for a personal email and 199 for a phone, charged only when one is found (phones only if asked). Nothing found costs nothing, and a contact this account revealed before is free.
-2. Call `resolve_people` with the list to give each row a person id. It is free and only checks that a row names someone; whether that person can be found is decided in the next step. Mark any row it calls invalid.
+2. Call `resolve_people` with the list to give each row a person id. It is free and only checks that a row names someone. Whether that person can be found is decided in the next step. Mark any row it calls invalid.
 3. For each row, call `enrich_email` with `type: "work"` and its `linkedin_url`, or its `full_name` and `domain`, and keep each result's `status` and `verified` value. A lookup can take up to a minute, longest when nothing is found. If a call times out or errors, retry it once: a retry never charges twice. If it fails again, mark the row as not checked.
 4. Only if the user asks for phones, call `enrich_phone` the same way.
 5. Mark any row with nothing found instead of guessing. Never guess an email from a name pattern, and never use a posting's recruiter email as a person's email.

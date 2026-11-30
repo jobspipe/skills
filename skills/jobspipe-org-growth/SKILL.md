@@ -1,6 +1,6 @@
 ---
 name: jobspipe-org-growth
-description: Which teams scaled and when, rebuilt from a company's posting history. Use when the user wants to know which teams a company has grown and when.
+description: "Which teams scaled and when, rebuilt from a company's posting history. Use when the user wants to know which teams a company has grown and when."
 ---
 
 # Org-Growth Timeline
@@ -8,8 +8,8 @@ description: Which teams scaled and when, rebuilt from a company's posting histo
 Which teams scaled and when, rebuilt from a company's posting history. Category: Signals. Invoke as `/jobspipe:org-growth`.
 
 ## Setup (once)
-This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>`; get a key at https://jobspipe.dev/dashboard).
-Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header; the reference is at https://docs.jobspipe.dev.
+This skill runs on live hiring data from JobsPipe through its MCP server. In Claude, Claude Code, Cursor, Windsurf, ChatGPT or another agent, add the server `https://mcp.jobspipe.dev/mcp` and sign in (or send `Authorization: Bearer <JOBSPIPE_API_KEY>` with a key from https://jobspipe.dev/dashboard).
+Only if your agent cannot use MCP at all, call the same data over REST at `https://api.jobspipe.dev` with that header. The reference is at https://docs.jobspipe.dev.
 
 To install this as a Claude Code skill, save this file as `~/.claude/skills/jobspipe-org-growth/SKILL.md`.
 
