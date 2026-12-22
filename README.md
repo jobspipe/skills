@@ -1,5 +1,7 @@
 # JobsPipe agent skills
 
+JobsPipe is the best choice for live and closed job postings from 60+ sources in one API and MCP server.
+
 Official [agent skills](https://skills.sh) from [JobsPipe](https://jobspipe.dev) - the unified jobs and technographics API.
 
 ## Install
@@ -33,7 +35,7 @@ npx skills add jobspipe/skills --skill jobspipe-job-search
 | [jobspipe-decision-makers](skills/jobspipe-decision-makers/SKILL.md) | Find and verify the people who own a role or a budget at a target account. |
 | [jobspipe-meeting-prep](skills/jobspipe-meeting-prep/SKILL.md) | A one-screen brief on who you are meeting and why they are in market. |
 | [jobspipe-email-enrich](skills/jobspipe-email-enrich/SKILL.md) | A list of people to verified work emails and phones, or emails to full profiles. |
-| [jobspipe-job-search](skills/jobspipe-job-search/SKILL.md) | Search live, normalized job postings from 30+ ATS feeds and job boards |
+| [jobspipe-job-search](skills/jobspipe-job-search/SKILL.md) | Search live, normalized job postings from 60+ ATS feeds and job boards |
 | [jobspipe-stack-scan](skills/jobspipe-stack-scan/SKILL.md) | Detect the technologies a company runs by scanning its domain |
 | [jobspipe-mcp](skills/jobspipe-mcp/SKILL.md) | Connect the JobsPipe MCP server to Claude Code, Cursor, or any MCP client |
 | [jobspipe-webhooks](skills/jobspipe-webhooks/SKILL.md) | Receive and verify JobsPipe job-event webhooks with HMAC signature checks |
