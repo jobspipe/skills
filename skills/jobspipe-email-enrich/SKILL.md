@@ -22,7 +22,7 @@ To install this as a Claude Code skill, save this file as `~/.claude/skills/jobs
 - A list of people: LinkedIn URLs, or full names with company domains. If the list is not attached, ask for it.
 
 ## Steps
-1. Call `get_account_info` and tell the user the most the run can cost: 50 credits for a work email, 20 for a personal email and 199 for a phone, charged only when one is found (phones only if asked). Nothing found costs nothing, and a contact this account revealed before is free.
+1. Call `get_account_info` and tell the user the most the run can cost: 25 credits for a work email, 20 for a personal email and 199 for a phone, charged only when one is found (phones only if asked). Nothing found costs nothing, and a contact this account revealed before is free.
 2. Call `resolve_people` with the list to give each row a person id. It is free and only checks that a row names someone. Whether that person can be found is decided in the next step. Mark any row it calls invalid.
 3. For each row, call `enrich_email` with `type: "work"` and its `linkedin_url`, or its `full_name` and `domain`, and keep each result's `status` and `verified` value. A lookup can take up to a minute, longest when nothing is found. If a call times out or errors, retry it once: a retry never charges twice. If it fails again, mark the row as not checked.
 4. Only if the user asks for phones, call `enrich_phone` the same way.
